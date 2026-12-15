@@ -1,0 +1,67 @@
+
+{
+    "routes": [
+        {
+            "nom": "A1",
+            "longueur": 10,
+            "limite_vitesse": 90
+        },
+        {
+            "nom": "B1",
+            "longueur": 15,
+            "limite_vitesse": 70
+        }
+    ],
+    "vehicules": [
+        {
+            "identifiant": "V001",
+            "position": 0,
+            "vitesse": 20,
+            "route": "A1"
+        },
+        {
+            "identifiant": "V002",
+            "position": 2,
+            "vitesse": 30,
+            "route": "A1"
+        },
+        {
+            "identifiant": "V003",
+            "position": 5,
+            "vitesse": 50,
+            "route": "B1"
+        },
+        {
+            "identifiant": "V004",
+            "position": 4,
+            "vitesse": 40,
+            "route": "A1"
+        },
+        {
+            "identifiant": "V005",
+            "position": 8,
+            "vitesse": 60,
+            "route": "B1"
+        }
+    ],
+    "intersections": [
+        {
+            "nom": "I1",
+            "routes": ["A1", "B1"],
+            "position_A1": 5,
+            "position_B1": 7
+        },
+        {
+            "nom": "I2",
+            "routes": ["A1", "B1"],
+            "position_A1": 8,
+            "position_B1": 12
+        },
+        {
+            "nom": "I3",
+            "routes": ["A1", "B1"],
+            "position_A1": 10,
+            "position_B1": 15
+        }
+    ]
+}

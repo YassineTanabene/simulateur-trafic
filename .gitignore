@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+
+# Distribution / packaging
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+.venv/
+test_env/
+venv/
+env/
+
+# pytest & coverage
+.pytest_cache/
+.pytest-tmp-tp3/
+.cache/
+.coverage
+htmlcov/
+htmlcov_tp3/
+
+# Outputs générés
+out/resultats.csv
+out/resultats.json
+out/carte_reseau.html
+
+# IDE
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
