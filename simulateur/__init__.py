@@ -33,7 +33,8 @@ Exemple minimal
 from simulateur.vehicule import Vehicule
 from simulateur.route import Route
 from simulateur.simulation import Simulation
+from simulateur.traffic_lights import TrafficLight
 
-__all__ = ["Vehicule", "Route", "Simulation"]
+__all__ = ["Vehicule", "Route", "Simulation", "TrafficLight"]
 __version__ = "1.0.0"
 __author__ = "TP2 - Documentation et tests unitaires"
