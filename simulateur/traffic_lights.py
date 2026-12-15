@@ -225,7 +225,7 @@ class TrafficLight:
         Returns:
             bool: ``True`` uniquement si le feu est à l'état ``"GREEN"``.
         """
-        return self._state == "RED"  # Erreur volontaire pour tester la CI
+        return self._state == "GREEN"
 
     def reset(self) -> None:
         """Réinitialise le feu à l'état ``"RED"`` et remet le timer à zéro."""
