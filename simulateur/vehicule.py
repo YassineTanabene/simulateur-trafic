@@ -143,7 +143,7 @@ class Vehicule:
             >>> v2.position
             5.0
         """
-        if not isinstance(delta_t, (int, float)):
+        if not isinstance(delta_t, (int, float)) or isinstance(delta_t, bool):
             raise TypeError(
                 f"La durée doit être un nombre (int ou float), "
                 f"reçu : {type(delta_t).__name__!r}."
@@ -152,6 +152,11 @@ class Vehicule:
             raise ValueError(
                 f"La durée doit être >= 0, reçu : {delta_t}."
             )
+
+        if self.route_actuelle is not None:
+            feu = getattr(self.route_actuelle, "traffic_light", None)
+            if feu is not None and not feu.can_pass():
+                return
 
         self.position += self.vitesse * delta_t / 3600
 

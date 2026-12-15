@@ -27,6 +27,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
+    from simulateur.traffic_lights import TrafficLight
     from simulateur.vehicule import Vehicule
 
 
@@ -69,6 +70,7 @@ class Route:
         nom: str,
         longueur: float,
         limite_vitesse: float,
+        traffic_light: TrafficLight | None = None,
     ) -> None:
         """Initialise la route avec ses caractéristiques.
 
@@ -78,11 +80,14 @@ class Route:
                 strictement positive.
             limite_vitesse (float): Limite de vitesse en km/h,
                 strictement positive.
+            traffic_light (TrafficLight | None): Feu de circulation
+                optionnel associé à cette route. Defaults à None.
 
         Raises:
-            TypeError: Si ``nom`` n'est pas une chaîne, ou si
+            TypeError: Si ``nom`` n'est pas une chaîne, si
                 ``longueur`` ou ``limite_vitesse`` ne sont pas des
-                nombres (int ou float).
+                nombres (int ou float), ou si ``traffic_light`` n'est
+                pas une instance de :class:`~simulateur.traffic_lights.TrafficLight`.
             ValueError: Si ``nom`` est vide, si ``longueur`` <= 0,
                 ou si ``limite_vitesse`` <= 0.
         """
@@ -122,6 +127,30 @@ class Route:
         self.longueur: float = float(longueur)
         self.limite_vitesse: float = float(limite_vitesse)
         self.vehicules: list[Vehicule] = []
+        self.traffic_light: TrafficLight | None = None
+        if traffic_light is not None:
+            self.associer_feu(traffic_light)
+
+    def associer_feu(self, traffic_light: TrafficLight | None) -> None:
+        """Associe ou dissocie un feu de circulation à la route.
+
+        Args:
+            traffic_light (TrafficLight | None): Le feu de circulation à
+                associer, ou ``None`` pour retirer le feu existant.
+
+        Raises:
+            TypeError: Si ``traffic_light`` n'est ni ``None`` ni une
+                instance de :class:`~simulateur.traffic_lights.TrafficLight`.
+        """
+        if traffic_light is not None:
+            from simulateur.traffic_lights import TrafficLight as _TrafficLight
+
+            if not isinstance(traffic_light, _TrafficLight):
+                raise TypeError(
+                    f"L'argument doit être une instance de TrafficLight, "
+                    f"reçu : {type(traffic_light).__name__!r}."
+                )
+        self.traffic_light = traffic_light
 
     def ajouter_vehicule(self, vehicule: Vehicule) -> None:
         """Ajoute un véhicule à la route s'il n'y est pas déjà.
@@ -181,8 +210,12 @@ class Route:
                 f"La durée doit être >= 0, reçu : {delta_t}."
             )
 
-        for vehicule in self.vehicules[:]:
-            vehicule.avancer(delta_t)
+        if self.traffic_light is None or self.traffic_light.can_pass():
+            for vehicule in self.vehicules[:]:
+                vehicule.avancer(delta_t)
+
+        if self.traffic_light is not None:
+            self.traffic_light.update(delta_t)
 
     def __repr__(self) -> str:
         """Retourne une représentation officielle de la route."""
